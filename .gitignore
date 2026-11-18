@@ -1,0 +1,20 @@
+# Ensure someone won't upload the entire archive by accident
+*.zip 
+
+# Build artifacts
+target/*
+
+# Editors / IDE
+.idea/
+.vscode/
+# Vim / Neovim
+*.swp
+*.swo
+*.swn
+
+# Temporary files
+*.iml
+*.class
+*.log
+.DS_Store
+
