@@ -1,8 +1,12 @@
 # TextTransformer
 
+![CI](../../actions/workflows/ci.yml/badge.svg)
+
 ## Opis projektu
 
 Dla osób pracujących z danymi tekstowymi nasza aplikacja TextTransformer umożliwi transformacje danych tekstowych (np. zmianę wielkości liter, eliminację duplikatów itd.). Aplikacja będzie dostępna poprzez GUI, a także zdalne API, dzięki czemu będzie można ją zintegrować z istniejącymi narzędziami.
+
+*Projekt realizowany w ramach przedmiotu Inżynieria Oprogramowania na Politechnice Poznańskiej.*
 
 ## Planowane funkcjonalności
 
