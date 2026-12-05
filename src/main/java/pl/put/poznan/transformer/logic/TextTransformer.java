@@ -1,18 +1,51 @@
 package pl.put.poznan.transformer.logic;
 
-/**
- * This is just an example to show that the logic should be outside the REST service.
- */
+import org.apache.catalina.valves.rewrite.InternalRewriteMap;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.StringTokenizer;
+import java.util.function.UnaryOperator;
+
 public class TextTransformer {
 
-    private final String[] transforms;
+    private static final Map<String, UnaryOperator<String>> transformations = Map.of(
+            "upper", UnaryOperator.identity(),
+            "lower", UnaryOperator.identity(),
+            "capitalize", UnaryOperator.identity(),
+            "inverse", UnaryOperator.identity(),
+            "numbertotext", UnaryOperator.identity(),
+            "abbreviate", UnaryOperator.identity(),
+            "expand", UnaryOperator.identity(),
+            "escape", UnaryOperator.identity(),
+            "removeduplicates", UnaryOperator.identity()
+    );
 
-    public TextTransformer(String[] transforms){
-        this.transforms = transforms;
+    private final List<UnaryOperator<String>> operations = new ArrayList<>();
+
+    public TextTransformer(String[] transforms) {
+        if (transforms == null) {
+            return;
+        }
+        for (String sequence : transforms) {
+            if (sequence == null) {
+                continue;
+            }
+            StringTokenizer names = new StringTokenizer(sequence, ",");
+            while (names.hasMoreTokens()) {
+                UnaryOperator<String> operation = transformations.get(names.nextToken().strip());
+                if (operation != null) {
+                    operations.add(operation);
+                }
+            }
+        }
     }
 
-    public String transform(String text){
-        // of course, normally it would do something based on the transforms
-        return text.toUpperCase();
+    public String transform(String text) {
+        for (UnaryOperator<String> operation : operations) {
+            text = operation.apply(text);
+        }
+        return text;
     }
 }
