@@ -1,7 +1,5 @@
 package pl.put.poznan.transformer.logic;
 
-import org.apache.catalina.valves.rewrite.InternalRewriteMap;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -16,7 +14,7 @@ public class TextTransformer {
             "capitalize", UnaryOperator.identity(),
             "inverse", UnaryOperator.identity(),
             "numbertotext", UnaryOperator.identity(),
-            "abbreviate", UnaryOperator.identity(),
+            "abbreviate", new AbbreviateTransformation(),
             "expand", UnaryOperator.identity(),
             "escape", UnaryOperator.identity(),
             "removeduplicates", UnaryOperator.identity()
