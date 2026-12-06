@@ -1,0 +1,27 @@
+package pl.put.poznan.transformer.logic;
+
+import java.util.function.UnaryOperator;
+
+public class CapitalizeTransformation implements UnaryOperator<String> {
+
+    @Override
+    public String apply(String text) {
+        StringBuilder result = new StringBuilder();
+        boolean newWord = true;
+
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+
+            if (Character.isWhitespace(c)) {
+                newWord = true;
+            } else if (newWord && Character.isLetter(c)) {
+                c = Character.toUpperCase(c);
+                newWord = false;
+            }
+
+            result.append(c);
+        }
+
+        return result.toString();
+    }
+}
