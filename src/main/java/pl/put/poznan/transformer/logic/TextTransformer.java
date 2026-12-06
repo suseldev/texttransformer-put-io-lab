@@ -2,16 +2,16 @@ package pl.put.poznan.transformer.logic;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.StringTokenizer;
 import java.util.function.UnaryOperator;
 
 public class TextTransformer {
-
     private static final Map<String, UnaryOperator<String>> transformations = Map.of(
-            "upper", UnaryOperator.identity(),
-            "lower", UnaryOperator.identity(),
-            "capitalize", UnaryOperator.identity(),
+            "upper", text -> text.toUpperCase(Locale.ROOT),
+            "lower", text -> text.toLowerCase(Locale.ROOT),
+            "capitalize", new CapitalizeTransformation(),
             "inverse", UnaryOperator.identity(),
             "numbertotext", UnaryOperator.identity(),
             "abbreviate", new AbbreviateTransformation(),
