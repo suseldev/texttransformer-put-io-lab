@@ -50,3 +50,4 @@ Projekt wykorzystuje **GitHub Actions** do budowania aplikacji, uruchamiania tes
 - **Poprawny CI** – nie akceptujemy zmian, jeśli pipeline kończy się błędem.
 - **Powiązanie z zadaniami** – każdy Pull Request powinien być związany z odpowiednim issue.
 - **Liniowa historia** – utrzymujemy liniową historię commitów. Korzystamy z `rebase` przed scaleniem gałęzi do `main`. Nie tworzymy merge commitów.
+- **Testowanie** - staramy się w miarę możliwości dodawać testy do rozwijanych przez nas funkcjonalności.
