@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.function.UnaryOperator;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.Locale;
 
 public class AbbreviateTransformation implements UnaryOperator<String> {
 
@@ -64,7 +65,7 @@ public class AbbreviateTransformation implements UnaryOperator<String> {
 
     private static String matchCase(String original, String abbreviation) {
         if (isAllUpperCase(original)) {
-            return abbreviation.toUpperCase();
+            return abbreviation.toUpperCase(Locale.ROOT);
         }
         if (Character.isUpperCase(original.charAt(0))) {
             return Character.toUpperCase(abbreviation.charAt(0)) + abbreviation.substring(1);
