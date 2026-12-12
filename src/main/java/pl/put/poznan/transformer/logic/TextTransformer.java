@@ -16,7 +16,7 @@ public class TextTransformer {
             "numbertotext", UnaryOperator.identity(),
             "abbreviate", new AbbreviateTransformation(),
             "expand", UnaryOperator.identity(),
-            "escape", UnaryOperator.identity(),
+            "escape", new EscapeTransformation(),
             "removeduplicates", UnaryOperator.identity()
     );
 
