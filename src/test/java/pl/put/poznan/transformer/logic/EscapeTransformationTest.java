@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 
 class EscapeTransformationTest {
 
-    private final EscapeTransformation transformation = new EscapeTransformation();
+    private final Transformation transformation = new EscapeTransformation(new IdentityTransformation());
 
     @Test
     void escapesTextFromUserStory() {
@@ -72,7 +72,7 @@ class EscapeTransformationTest {
         TextTransformer transformer =
                 new TextTransformer(new String[]{"upper,escape"});
 
-        assertEquals("HELLO \\& WORLD",
-                transformer.transform("hello & world"));
+        assertEquals("HELLO \\& WORLD \\textasciitilde{}",
+                transformer.transform("hello & world ~"));
     }
 }

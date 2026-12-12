@@ -1,11 +1,18 @@
 package pl.put.poznan.transformer.logic;
 
-import java.util.function.UnaryOperator;
+public class CapitalizeTransformation extends TransformationDecorator {
 
-public class CapitalizeTransformation implements UnaryOperator<String> {
+    public CapitalizeTransformation() {
+        this(new IdentityTransformation());
+    }
+
+    public CapitalizeTransformation(Transformation wrapped) {
+        super(wrapped);
+    }
 
     @Override
     public String apply(String text) {
+        text = super.apply(text);
         StringBuilder result = new StringBuilder();
         boolean newWord = true;
 

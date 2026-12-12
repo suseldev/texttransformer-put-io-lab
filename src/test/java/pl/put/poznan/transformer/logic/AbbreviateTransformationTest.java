@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 
 class AbbreviateTransformationTest {
 
-    private final AbbreviateTransformation transformation = new AbbreviateTransformation();
+    private final Transformation transformation = new AbbreviateTransformation(new IdentityTransformation());
 
     @Test
     void abbreviatesExpressionFromUserStory() {

@@ -2,9 +2,8 @@
 package pl.put.poznan.transformer.logic;
 
 import java.util.Map;
-import java.util.function.UnaryOperator;
 
-public class EscapeTransformation implements UnaryOperator<String> {
+public class EscapeTransformation extends TransformationDecorator {
 
     private static final Map<Character, String> replacements = Map.of(
             '&', "\\&",
@@ -19,8 +18,17 @@ public class EscapeTransformation implements UnaryOperator<String> {
             '\\', "\\textbackslash{}"
     );
 
+    public EscapeTransformation() {
+        this(new IdentityTransformation());
+    }
+
+    public EscapeTransformation(Transformation wrapped) {
+        super(wrapped);
+    }
+
     @Override
     public String apply(String text) {
+        text = super.apply(text);
         if (text == null || text.isEmpty()) {
             return text;
         }

@@ -4,12 +4,11 @@ package pl.put.poznan.transformer.logic;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
-import java.util.function.UnaryOperator;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
-public class ExpandTransformation implements UnaryOperator<String> {
+public class ExpandTransformation extends TransformationDecorator {
 
     private static final Map<String, String> expansions = createExpansions();
     private static final Pattern pattern = Pattern.compile(
@@ -17,6 +16,14 @@ public class ExpandTransformation implements UnaryOperator<String> {
                     .map(Pattern::quote)
                     .collect(Collectors.joining("|")) + ")(?![\\p{L}\\p{N}])",
             Pattern.CASE_INSENSITIVE);
+
+    public ExpandTransformation() {
+        this(new IdentityTransformation());
+    }
+
+    public ExpandTransformation(Transformation wrapped) {
+        super(wrapped);
+    }
 
     private static Map<String, String> createExpansions() {
         Map<String, String> result = new LinkedHashMap<>();
@@ -29,6 +36,7 @@ public class ExpandTransformation implements UnaryOperator<String> {
 
     @Override
     public String apply(String text) {
+        text = super.apply(text);
         if (text == null || text.isEmpty()) {
             return text;
         }

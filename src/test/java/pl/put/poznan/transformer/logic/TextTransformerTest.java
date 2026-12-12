@@ -28,6 +28,21 @@ class TextTransformerTest {
     }
 
     @Test
+    void buildsDecoratorsInTheSpecifiedOrder() {
+        Transformation chain = new IdentityTransformation();
+        chain = new UpperTransformation(chain);
+        chain = new EscapeTransformation(chain);
+        chain = new LowerTransformation(chain);
+        chain = new AbbreviateTransformation(chain);
+        chain = new CapitalizeTransformation(chain);
+
+        TextTransformer transformer = new TextTransformer(new String[]{"upper,escape", "lower,abbreviate,capitalize"});
+        String text = "NA PRZYKŁAD żÓŁĆ & KREW";
+        assertEquals("Np. Żółć \\& Krew", chain.apply(text));
+        assertEquals(chain.apply(text), transformer.transform(text));
+    }
+
+    @Test
     void testCommaSeparatedNames() {
         TextTransformer transformer = new TextTransformer(new String[]{"lower,capitalize"});
 

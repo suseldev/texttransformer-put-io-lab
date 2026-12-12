@@ -1,30 +1,32 @@
 package pl.put.poznan.transformer.logic;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.StringTokenizer;
 import java.util.function.UnaryOperator;
 
 public class TextTransformer {
-    private static final Map<String, UnaryOperator<String>> transformations = Map.of(
-            "upper", text -> text.toUpperCase(Locale.ROOT),
-            "lower", text -> text.toLowerCase(Locale.ROOT),
-            "capitalize", new CapitalizeTransformation(),
+    private static final Map<String, UnaryOperator<Transformation>> transformations = Map.of(
+            "upper", UpperTransformation::new,
+            "lower", LowerTransformation::new,
+            "capitalize", CapitalizeTransformation::new,
             "inverse", UnaryOperator.identity(),
             "numbertotext", UnaryOperator.identity(),
-            "abbreviate", new AbbreviateTransformation(),
-            "expand", new ExpandTransformation(),
-            "escape", new EscapeTransformation(),
+            "abbreviate", AbbreviateTransformation::new,
+            "expand", ExpandTransformation::new,
+            "escape", EscapeTransformation::new,
             "removeduplicates", UnaryOperator.identity()
     );
 
-    private final List<UnaryOperator<String>> operations = new ArrayList<>();
+    private final Transformation transformer;
 
     public TextTransformer(String[] transforms) {
+        transformer = buildTransformer(transforms);
+    }
+
+    private static Transformation buildTransformer(String[] transforms) {
+        Transformation chain = new IdentityTransformation();
         if (transforms == null) {
-            return;
+            return chain;
         }
         for (String sequence : transforms) {
             if (sequence == null) {
@@ -32,18 +34,16 @@ public class TextTransformer {
             }
             StringTokenizer names = new StringTokenizer(sequence, ",");
             while (names.hasMoreTokens()) {
-                UnaryOperator<String> operation = transformations.get(names.nextToken().strip());
-                if (operation != null) {
-                    operations.add(operation);
+                UnaryOperator<Transformation> decorate = transformations.get(names.nextToken().strip());
+                if (decorate != null) {
+                    chain = decorate.apply(chain);
                 }
             }
         }
+        return chain;
     }
 
     public String transform(String text) {
-        for (UnaryOperator<String> operation : operations) {
-            text = operation.apply(text);
-        }
-        return text;
+        return transformer.apply(text);
     }
 }

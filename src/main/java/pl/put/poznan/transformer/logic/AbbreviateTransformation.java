@@ -5,24 +5,31 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.UnaryOperator;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.Locale;
 
-public class AbbreviateTransformation implements UnaryOperator<String> {
+public class AbbreviateTransformation extends TransformationDecorator {
 
     static final Map<String, String> ABBREVIATIONS = createAbbreviations();
 
     private static final String NOT_WORD_BEFORE = "(?<![\\p{L}\\p{N}])";
     private static final String NOT_WORD_AFTER = "(?![\\p{L}\\p{N}])";
 
-    private final List<Rule> rules = new ArrayList<>();
+    private static final List<Rule> RULES = new ArrayList<>();
+
+    static {
+        for (Map.Entry<String, String> entry : ABBREVIATIONS.entrySet()) {
+            RULES.add(new Rule(compile(entry.getKey(), entry.getValue()), entry.getValue()));
+        }
+    }
 
     public AbbreviateTransformation() {
-        for (Map.Entry<String, String> entry : ABBREVIATIONS.entrySet()) {
-            rules.add(new Rule(compile(entry.getKey(), entry.getValue()), entry.getValue()));
-        }
+        this(new IdentityTransformation());
+    }
+
+    public AbbreviateTransformation(Transformation wrapped) {
+        super(wrapped);
     }
 
     private static Map<String, String> createAbbreviations() {
@@ -53,10 +60,11 @@ public class AbbreviateTransformation implements UnaryOperator<String> {
 
     @Override
     public String apply(String text) {
+        text = super.apply(text);
         if (text == null || text.isEmpty()) {
             return text;
         }
-        for (Rule rule : rules) {
+        for (Rule rule : RULES) {
             text = rule.pattern.matcher(text)
                     .replaceAll(match -> Matcher.quoteReplacement(matchCase(match.group(1), rule.abbreviation)));
         }
