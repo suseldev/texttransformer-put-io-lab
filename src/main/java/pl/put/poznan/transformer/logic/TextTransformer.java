@@ -15,7 +15,7 @@ public class TextTransformer {
             "inverse", UnaryOperator.identity(),
             "numbertotext", UnaryOperator.identity(),
             "abbreviate", new AbbreviateTransformation(),
-            "expand", UnaryOperator.identity(),
+            "expand", new ExpandTransformation(),
             "escape", new EscapeTransformation(),
             "removeduplicates", UnaryOperator.identity()
     );
