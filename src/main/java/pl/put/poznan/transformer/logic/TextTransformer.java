@@ -14,7 +14,7 @@ public class TextTransformer {
             "abbreviate", AbbreviateTransformation::new,
             "expand", ExpandTransformation::new,
             "escape", EscapeTransformation::new,
-            "removeduplicates", UnaryOperator.identity()
+            "removeduplicates", RemoveDuplicatesTransformation::new
     );
 
     private final Transformation transformer;
