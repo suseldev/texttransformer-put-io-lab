@@ -29,8 +29,7 @@ class TextTransformerTest {
 
     @Test
     void buildsDecoratorsInTheSpecifiedOrder() {
-        Transformation chain = new IdentityTransformation();
-        chain = new UpperTransformation(chain);
+        Transformation chain = new UpperTransformation();
         chain = new EscapeTransformation(chain);
         chain = new LowerTransformation(chain);
         chain = new AbbreviateTransformation(chain);
@@ -40,6 +39,16 @@ class TextTransformerTest {
         String text = "NA PRZYKŁAD żÓŁĆ & KREW";
         assertEquals("Np. Żółć \\& Krew", chain.apply(text));
         assertEquals(chain.apply(text), transformer.transform(text));
+    }
+
+    @Test
+    void expandingBeforeCapitalizingCapitalizesEachExpandedWord() {
+        Transformation lower = new LowerTransformation();
+        Transformation expandFirst = new CapitalizeTransformation(new ExpandTransformation(lower));
+        Transformation capitalizeFirst = new ExpandTransformation(new CapitalizeTransformation(lower));
+
+        assertEquals("Na Przykład", expandFirst.apply("NP."));
+        assertEquals("Na przykład", capitalizeFirst.apply("NP."));
     }
 
     @Test
