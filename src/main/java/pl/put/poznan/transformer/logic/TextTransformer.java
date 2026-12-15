@@ -9,7 +9,7 @@ public class TextTransformer {
             "upper", UpperTransformation::new,
             "lower", LowerTransformation::new,
             "capitalize", CapitalizeTransformation::new,
-            "inverse", UnaryOperator.identity(),
+            "inverse", InverseTransformation::new,
             "numbertotext", UnaryOperator.identity(),
             "abbreviate", AbbreviateTransformation::new,
             "expand", ExpandTransformation::new,
