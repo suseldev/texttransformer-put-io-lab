@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import pl.put.poznan.transformer.logic.TextTransformer;
 
+import javax.servlet.http.HttpServletRequest;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -22,23 +23,27 @@ public class TextTransformerController {
 
     @GetMapping("/{text}")
     public Map<String, String> get(@PathVariable("text") String text,
-                                   @RequestParam(value = "transforms", required = false) String[] transforms) {
-        return transformText(text, transforms);
+                                   @RequestParam(value = "transforms", required = false) String[] transforms,
+                                   HttpServletRequest request) {
+        return transformText(text, transforms, request.getRemoteAddr());
     }
 
     @PostMapping(value = {"/api/transform", "/{text}"}, consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Map<String, String>> post(@PathVariable(value = "text", required = false) String pathText,
-                                                    @RequestBody TransformationRequest request) {
+                                                    @RequestBody TransformationRequest request,
+                                                    HttpServletRequest httpRequest) {
         String text = pathText == null ? request.text : pathText;
         if (text == null || request.transformations == null) {
             return ResponseEntity.badRequest().build();
         }
-        return ResponseEntity.ok(transformText(text, request.transformations));
+        return ResponseEntity.ok(transformText(text, request.transformations, httpRequest.getRemoteAddr()));
     }
 
-    private Map<String, String> transformText(String text, String[] transforms) {
-        logger.debug("Applying transformations {}", Arrays.toString(transforms));
+    private Map<String, String> transformText(String text, String[] transforms, String remoteAddr) {
+        String names = transforms == null ? "[]" : Arrays.toString(transforms).replace('\r', ' ').replace('\n', ' ');
+        logger.debug("Applying transformations {}", names);
         String result = new TextTransformer(transforms).transform(text);
+        logger.info("Completed request from {} for transformations {}", remoteAddr, names);
         return Map.of("result", result);
     }
 
