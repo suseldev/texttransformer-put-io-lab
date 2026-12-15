@@ -14,6 +14,10 @@ public class UpperTransformation extends TransformationDecorator {
 
     @Override
     public String apply(String text) {
-        return super.apply(text).toUpperCase(Locale.ROOT);
+        text = super.apply(text);
+        if (text == null || text.isEmpty()) {
+            return text;
+        }
+        return text.toUpperCase(Locale.ROOT);
     }
 }

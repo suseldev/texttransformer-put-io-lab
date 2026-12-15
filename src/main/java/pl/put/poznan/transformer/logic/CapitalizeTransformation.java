@@ -13,6 +13,9 @@ public class CapitalizeTransformation extends TransformationDecorator {
     @Override
     public String apply(String text) {
         text = super.apply(text);
+        if (text == null || text.isEmpty()) {
+            return text;
+        }
         StringBuilder result = new StringBuilder();
         boolean newWord = true;
 

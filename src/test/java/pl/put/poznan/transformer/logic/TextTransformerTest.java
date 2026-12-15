@@ -1,8 +1,11 @@
 package pl.put.poznan.transformer.logic;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 class TextTransformerTest {
 
@@ -25,6 +28,14 @@ class TextTransformerTest {
         TextTransformer transformer = new TextTransformer(new String[]{"capitalize"});
 
         assertEquals("  Żółta\tGĘŚ!", transformer.transform("  żółta\tgĘŚ!"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"upper", "lower", "capitalize"})
+    void caseTransformationsReturnNullForNullInput(String name) {
+        TextTransformer transformer = new TextTransformer(new String[]{name});
+
+        assertNull(transformer.transform(null));
     }
 
     @Test
