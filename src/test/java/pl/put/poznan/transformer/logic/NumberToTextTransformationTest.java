@@ -50,6 +50,13 @@ class NumberToTextTransformationTest {
     }
 
     @Test
+    void skipsNumbersWithNonAsciiDigits() {
+        // Weird Unicode digits that pass isDigit test ~ suseldev
+        String text = "𝟙𝟚 １２ 1２ 1,２ ３.4";
+        assertEquals(text, transformation.apply(text));
+    }
+
+    @Test
     void handlesEmptyAndNullText() {
         assertEquals("", transformation.apply(""));
         assertNull(transformation.apply(null));
