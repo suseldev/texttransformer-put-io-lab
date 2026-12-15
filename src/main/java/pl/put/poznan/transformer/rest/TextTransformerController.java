@@ -15,12 +15,23 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Handles GET and POST requests and returns the transformed text as JSON.
+ */
 @RestController
 @RequestMapping(produces = MediaType.APPLICATION_JSON_VALUE)
 public class TextTransformerController {
 
     private static final Logger logger = LoggerFactory.getLogger(TextTransformerController.class);
 
+    /**
+     * Reads the text from the URL. For example, {@code GET /hello?transforms=upper} returns {@code {"result":"HELLO"}}.
+     *
+     * @param text text from the URL
+     * @param transforms optional transformation names in the order to apply them
+     * @param request HTTP request used to read the client address
+     * @return a map with the output under the key {@code result}
+     */
     @GetMapping("/{text}")
     public Map<String, String> get(@PathVariable("text") String text,
                                    @RequestParam(value = "transforms", required = false) String[] transforms,
@@ -28,6 +39,15 @@ public class TextTransformerController {
         return transformText(text, transforms, request.getRemoteAddr());
     }
 
+    /**
+     * Handles {@code POST /api/transform} and {@code POST /{text}}.
+     * Text from the URL takes priority over text from the request body.
+     *
+     * @param pathText text from the URL, if present
+     * @param request JSON body with transformation names and optional text
+     * @param httpRequest HTTP request used to read the client address
+     * @return HTTP 200 with the result, or HTTP 400 if the text or transformation list is missing
+     */
     @PostMapping(value = {"/api/transform", "/{text}"}, consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Map<String, String>> post(@PathVariable(value = "text", required = false) String pathText,
                                                     @RequestBody TransformationRequest request,
@@ -39,6 +59,14 @@ public class TextTransformerController {
         return ResponseEntity.ok(transformText(text, request.transformations, httpRequest.getRemoteAddr()));
     }
 
+    /**
+     * Applies the transformations and logs the request.
+     *
+     * @param text input text
+     * @param transforms transformation names
+     * @param remoteAddr client address
+     * @return a map with the transformed text under the key {@code result}
+     */
     private Map<String, String> transformText(String text, String[] transforms, String remoteAddr) {
         String names = transforms == null ? "[]" : Arrays.toString(transforms).replace('\r', ' ').replace('\n', ' ');
         logger.debug("Applying transformations {}", names);
@@ -47,6 +75,10 @@ public class TextTransformerController {
         return Map.of("result", result);
     }
 
+    /**
+     * Holds the data from a POST request.
+     * The {@code transformations} field accepts a single name or an array of names.
+     */
     public static final class TransformationRequest {
 
         @JsonProperty
@@ -56,6 +88,12 @@ public class TextTransformerController {
         @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
         private String[] transformations;
 
+        /**
+         * Reads a JSON array such as {@code ["lower", "capitalize"]} when the URL contains the text.
+         *
+         * @param transforms transformation names from the array
+         * @return a request with the given transformations and no text
+         */
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public static TransformationRequest fromArray(List<String> transforms) {
             TransformationRequest request = new TransformationRequest();

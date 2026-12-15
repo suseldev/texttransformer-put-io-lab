@@ -4,7 +4,14 @@ import java.util.Map;
 import java.util.StringTokenizer;
 import java.util.function.UnaryOperator;
 
+/**
+ * Applies transformations in the given order.
+ * For example, {@code lower,capitalize} changes {@code HELLO WORLD} to {@code Hello World}.
+ */
 public class TextTransformer {
+    /**
+     * Maps each name to a constructor that wraps the previous transformation.
+     */
     private static final Map<String, UnaryOperator<Transformation>> transformations = Map.of(
             "upper", UpperTransformation::new,
             "lower", LowerTransformation::new,
@@ -19,10 +26,21 @@ public class TextTransformer {
 
     private final Transformation transformer;
 
+    /**
+     * Builds a chain from transformation names. Unknown names and null entries are skipped.
+     *
+     * @param transforms names or comma-separated lists of names, or {@code null} for no changes
+     */
     public TextTransformer(String[] transforms) {
         transformer = buildTransformer(transforms);
     }
 
+    /**
+     * Starts with {@link IdentityTransformation} and adds each known transformation.
+     *
+     * @param transforms transformation names in the requested order
+     * @return the complete transformation chain
+     */
     private static Transformation buildTransformer(String[] transforms) {
         Transformation chain = new IdentityTransformation();
         if (transforms == null) {
@@ -43,6 +61,12 @@ public class TextTransformer {
         return chain;
     }
 
+    /**
+     * Runs the chain on the input text.
+     *
+     * @param text text to transform
+     * @return the result, or the original text if no transformation was selected
+     */
     public String transform(String text) {
         return transformer.apply(text);
     }
