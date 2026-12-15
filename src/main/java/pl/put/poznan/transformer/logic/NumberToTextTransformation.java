@@ -19,7 +19,7 @@ public class NumberToTextTransformation extends TransformationDecorator {
             "siedemset", "osiemset", "dziewięćset"
     };
     private static final Pattern NUMBER = Pattern.compile(
-            "(?<!\\d[.,])(?<!\\w)-?(\\d{1,4})(?:[.,](\\d{1,2}))?\\b(?![.,]\\d)",
+            "(?<!\\d[.,])(?<!\\w)-?([0-9]{1,4})(?:[.,]([0-9]{1,2}))?\\b(?![.,]\\d)",
             Pattern.UNICODE_CHARACTER_CLASS);
 
     public NumberToTextTransformation() {
