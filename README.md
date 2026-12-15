@@ -8,16 +8,17 @@ Dla osób pracujących z danymi tekstowymi nasza aplikacja TextTransformer umoż
 
 *Projekt realizowany w ramach przedmiotu Inżynieria Oprogramowania na Politechnice Poznańskiej.*
 
-## Planowane funkcjonalności
-
+## Obecne funkcjonalności
 - Transformacja tekstu poprzez REST API w formacie JSON, z możliwością wykonywania sekwencji transformacji
 - Zmiana wielkości liter (`upper`, `lower`, `capitalize`)
 - Odwracanie ciągu znaków z zachowaniem pozycji wielkich i małych liter (`inverse`)
-- Zamiana liczb na zapis słowny w języku polskim
-- Zamiana wybranych słów i wyrażeń na skróty
-- Rozwijanie skrótów do pełnych postaci
-- Dostosowywanie znaków specjalnych do formatu LaTeX
-- Eliminowanie bezpośrednio powtarzających się wyrazów
+- Zamiana liczb na zapis słowny w języku polskim (`numbertotext`)
+- Zamiana wybranych słów i wyrażeń na skróty (`abbreviate`)
+- Rozwijanie skrótów do pełnych postaci (`expand`)
+- Dostosowywanie znaków specjalnych do formatu LaTeX (`escape`)
+- Eliminowanie bezpośrednio powtarzających się wyrazów (`removeduplicates`)
+
+## Planowane funkcjonalności
 - Obsługa aplikacji za pomocą graficznego interfejsu użytkownika (GUI)
 
 ## Wymagania
@@ -33,15 +34,31 @@ Dla osób pracujących z danymi tekstowymi nasza aplikacja TextTransformer umoż
 mvn clean verify
 ```
 
+Podczas budowania projektu generowana jest również dokumentacja (Javadoc), dostępna w `target/reports/apidocs/index.html`.
+
 ### Uruchamianie
 
 ```bash
 mvn spring-boot:run
 ```
 
+### Testowanie REST API
+
+**Do uruchomienia poniższych przykładów wymagane jest najpierw uruchomienie serwera.**
+
+```bash
+curl http://localhost:8080/api/transform -H 'Content-Type: application/json' -d '{"text":"Uwielbiam Text Transformera! <3","transformations":["inverse","upper"]}'
+```
+
+**Oczekiwany wynik:**
+
+```json
+{"result":"3< !AREMROFSNART TXET MAIBLEIWU"}
+```
+
 ## CI
 
-Projekt wykorzystuje **GitHub Actions** do budowania aplikacji, uruchamiania testów oraz publikowania (jako artefaktów) raportów z wynikami testów i pokrycia kodu (JaCoCo).
+Projekt wykorzystuje **GitHub Actions** do budowania aplikacji, uruchamiania testów oraz publikowania (jako artefaktów) raportów z wynikami testów i pokrycia kodu (JaCoCo) oraz dokumentacji technicznej (Javadoc).
 
 ## Zasady współpracy
 
