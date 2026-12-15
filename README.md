@@ -8,6 +8,10 @@ Dla osób pracujących z danymi tekstowymi nasza aplikacja TextTransformer umoż
 
 *Projekt realizowany w ramach przedmiotu Inżynieria Oprogramowania na Politechnice Poznańskiej.*
 
+### Diagram klas UML
+
+![Diagram klas TextTransformer](docs/uml-diagram.png)
+
 ## Obecne funkcjonalności
 - Transformacja tekstu poprzez REST API w formacie JSON, z możliwością wykonywania sekwencji transformacji
 - Zmiana wielkości liter (`upper`, `lower`, `capitalize`)
