@@ -54,6 +54,8 @@ public class TextTransformerController {
                                                     HttpServletRequest httpRequest) {
         String text = pathText == null ? request.text : pathText;
         if (text == null || request.transformations == null) {
+            logger.warn("Rejected POST request from {}: missing {}", httpRequest.getRemoteAddr(),
+                    text == null ? "text" : "transformations");
             return ResponseEntity.badRequest().build();
         }
         return ResponseEntity.ok(transformText(text, request.transformations, httpRequest.getRemoteAddr()));
@@ -69,8 +71,9 @@ public class TextTransformerController {
      */
     private Map<String, String> transformText(String text, String[] transforms, String remoteAddr) {
         String names = transforms == null ? "[]" : Arrays.toString(transforms).replace('\r', ' ').replace('\n', ' ');
-        logger.debug("Applying transformations {}", names);
+        logger.debug("Applying transformations {} to {} characters", names, text.length());
         String result = new TextTransformer(transforms).transform(text);
+        logger.debug("Output length: {} characters", result.length());
         logger.info("Completed request from {} for transformations {}", remoteAddr, names);
         return Map.of("result", result);
     }

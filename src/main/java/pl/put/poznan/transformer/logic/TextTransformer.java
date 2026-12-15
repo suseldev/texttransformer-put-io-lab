@@ -1,5 +1,8 @@
 package pl.put.poznan.transformer.logic;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.util.Map;
 import java.util.StringTokenizer;
 import java.util.function.UnaryOperator;
@@ -9,6 +12,8 @@ import java.util.function.UnaryOperator;
  * For example, {@code lower,capitalize} changes {@code HELLO WORLD} to {@code Hello World}.
  */
 public class TextTransformer {
+    private static final Logger logger = LoggerFactory.getLogger(TextTransformer.class);
+
     /**
      * Maps each name to a constructor that wraps the previous transformation.
      */
@@ -52,9 +57,13 @@ public class TextTransformer {
             }
             StringTokenizer names = new StringTokenizer(sequence, ",");
             while (names.hasMoreTokens()) {
-                UnaryOperator<Transformation> decorate = transformations.get(names.nextToken().strip());
+                String name = names.nextToken().strip();
+                UnaryOperator<Transformation> decorate = transformations.get(name);
                 if (decorate != null) {
                     chain = decorate.apply(chain);
+                    logger.debug("Added {} to the transformation chain", name);
+                } else if (!name.isEmpty()) {
+                    logger.debug("Skipping unknown transformation: {}", name.replace('\r', ' ').replace('\n', ' '));
                 }
             }
         }
